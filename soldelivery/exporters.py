@@ -51,7 +51,7 @@ def export_csv(store,batch_id,filename,profile_path=None):
     path=Path(filename)
     with path.open('w',encoding='utf-8-sig',newline='') as stream:
         writer=csv.writer(stream,delimiter=';',quoting=csv.QUOTE_MINIMAL)
-        writer.writerow(columns)
+        writer.writerow([_safe_csv(column) for column in columns])
         for item in records:writer.writerow([_safe_csv(item[key]) for key in fields])
     return len(records)
 
